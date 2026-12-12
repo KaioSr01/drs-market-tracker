@@ -1,0 +1,12 @@
+{
+  "name": "DRS Market Tracker",
+  "short_name": "DRS Tracker",
+  "description": "Monitor de preços do mercado de Drag Racing: Street",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1117",
+  "theme_color": "#101820",
+  "orientation": "portrait",
+  "icons": []
+}

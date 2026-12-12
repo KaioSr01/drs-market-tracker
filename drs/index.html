@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Monitor de preços do mercado de Drag Racing: Street.">
+  <link rel="manifest" href="manifest.json">
+  <title>DRS Market Tracker</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1117;--panel:#141e27;--panel2:#1b2934;--line:#2a3b48;--text:#f3f6f8;--muted:#9aabb7;--cyan:#32d6cf;--orange:#ff9c42;--red:#ff5f62}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#172733 0,#0b1117 48%);color:var(--text);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input,select{font:inherit}button{cursor:pointer}.app{width:min(100%,480px);min-height:100dvh;margin:auto;padding:18px 15px 100px}
+    header{display:flex;align-items:center;justify-content:space-between;margin:6px 0 20px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:12px;background:linear-gradient(145deg,var(--cyan),#147b88);display:grid;place-items:center;color:#071316;font-weight:900;font-style:italic;font-size:18px}.brand h1{font-size:18px;line-height:1.1;margin:0}.brand small{color:var(--muted);font-size:12px;letter-spacing:1.3px}
+    .status{font-size:11px;color:var(--cyan);border:1px solid #24615f;border-radius:20px;padding:6px 9px}
+    .hero{background:linear-gradient(135deg,#1a303b,#13212b);border:1px solid #29414d;border-radius:19px;padding:18px;margin-bottom:15px;position:relative;overflow:hidden}.eyebrow{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:1.5px}.hero h2{font-size:23px;margin:5px 0 3px}.hero p{color:var(--muted);margin:0;font-size:13px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}.stat{background:#0c171f99;border:1px solid #30434d;border-radius:12px;padding:11px}.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:20px;margin-top:3px}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:21px 2px 10px}.section-head h3{font-size:16px;margin:0}.section-head small{color:var(--muted)}
+    .panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:12px}.field{display:grid;gap:6px;margin-bottom:12px}.field label{font-size:13px;color:#c4d0d7}.field input,.field select,.search{width:100%;min-height:46px;border-radius:10px;border:1px solid var(--line);background:#0c151c;color:var(--text);padding:10px 12px;outline:none}.field input:focus,.field select:focus,.search:focus{border-color:var(--cyan)}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary{width:100%;min-height:49px;border:0;border-radius:11px;background:var(--cyan);color:#061719;font-weight:800}.secondary{min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);padding:9px 12px}.danger{color:#ff9b9d;border-color:#65383b}.tools{display:flex;gap:8px;flex-wrap:wrap}.tools button{flex:1}
+    .item{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:9px}.itemtop{display:flex;justify-content:space-between;gap:8px}.item h4{margin:0;font-size:15px}.date{font-size:11px;color:var(--muted);white-space:nowrap}.prices{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}.price{background:#0c171f;border:1px solid #30414b;padding:6px 9px;border-radius:8px;font-size:13px}.price.coin{color:var(--cyan)}.price.dollar{color:var(--orange)}.itemfoot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px}.tag{border-radius:20px;padding:3px 8px;background:#203b42;color:var(--cyan);font-size:11px}
+    .empty{text-align:center;color:var(--muted);padding:25px 10px}.empty b{display:block;color:var(--text);margin-bottom:5px}.hidden{display:none!important}
+    nav{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);display:grid;grid-template-columns:repeat(3,1fr);padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#101a22f2;backdrop-filter:blur(14px);border-top:1px solid var(--line)}nav button{border:0;background:none;color:var(--muted);padding:7px 3px;font-size:11px}nav button span{display:block;font-size:19px;margin-bottom:2px}nav button.active{color:var(--cyan)}
+    .notice{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 2px}.filelabel{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px dashed #46616d;border-radius:10px;color:var(--cyan);padding:8px;text-align:center;cursor:pointer}.preview{width:100%;max-height:180px;object-fit:contain;border-radius:10px;margin-top:8px;background:#091017}
+    .recordrow{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:9px 0;border-bottom:1px solid var(--line)}.recordrow:last-child{border:0}.muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header><div class="brand"><div class="logo">DRS</div><div><h1>MARKET TRACKER</h1><small>DRAG RACING: STREET</small></div></div><div class="status">● LOCAL</div></header>
+  <main>
+    <section id="view-dashboard">
+      <div class="hero"><div class="eyebrow">PAINEL DO MERCADO</div><h2>Acompanhe seus preços.</h2><p>Histórico local de Coins e Dollars do jogo.</p>
+        <div class="stats"><div class="stat"><span>Registros salvos</span><strong id="totalRecords">0</strong></div><div class="stat"><span>Veículos / itens</span><strong id="totalItems">0</strong></div></div>
+      </div>
+      <div class="section-head"><h3>Menores preços registrados</h3><small>Com base no seu histórico</small></div>
+      <div class="panel" id="lowestPanel"><div class="empty">Adicione seu primeiro preço para começar.</div></div>
+      <div class="section-head"><h3>Últimos registros</h3><small id="recentCount">0 registros</small></div>
+      <div id="recentList"></div>
+    </section>
+    <section id="view-add" class="hidden">
+      <div class="section-head"><h3>Novo registro</h3><small>Salvo neste aparelho</small></div>
+      <form class="panel" id="entryForm">
+        <div class="field"><label for="itemName">Nome do veículo ou item</label><input id="itemName" required maxlength="60" placeholder="Ex.: Nissan Skyline R34"></div>
+        <div class="two">
+          <div class="field"><label for="coins">Preço em Coins</label><input id="coins" type="number" min="0" step="1" placeholder="Opcional"></div>
+          <div class="field"><label for="dollars">Preço em Dollars</label><input id="dollars" type="number" min="0" step="1" placeholder="Opcional"></div>
+        </div>
+        <div class="field"><label for="category">Categoria</label><select id="category"><option>Veículo</option><option>Peça</option><option>Outro</option></select></div>
+        <div class="field"><label for="notes">Observações (opcional)</label><input id="notes" maxlength="120" placeholder="Ex.: oferta, rotação da loja..."></div>
+        <div class="field"><label>Captura de tela (opcional)</label><label class="filelabel" for="screenshot">＋ Anexar imagem do mercado</label><input class="hidden" id="screenshot" type="file" accept="image/*"><img id="preview" class="preview hidden" alt="Prévia da captura"></div>
+        <button class="primary" type="submit">SALVAR PREÇO</button>
+      </form>
+      <p class="notice">Informe pelo menos um dos preços. A imagem fica vinculada ao registro neste aparelho; os valores são inseridos por você, pois a PWA não lê automaticamente o texto da tela do jogo.</p>
+    </section>
+    <section id="view-history" class="hidden">
+      <div class="section-head"><h3>Histórico de preços</h3><small id="historyCount">0 registros</small></div>
+      <input class="search" id="search" placeholder="Buscar veículo ou item...">
+      <div class="two" style="margin-top:9px"><select class="search" id="filterCurrency"><option value="all">Todas as moedas</option><option value="coins">Coins</option><option value="dollars">Dollars</option></select><select class="search" id="sort"><option value="new">Mais recentes</option><option value="old">Mais antigos</option><option value="lowcoin">Menor Coins</option><option value="lowdollar">Menor Dollars</option></select></div>
+      <div id="historyList" style="margin-top:12px"></div>
+      <div class="section-head"><h3>Dados e backup</h3></div>
+      <div class="panel"><p class="notice" style="margin-top:0">Exporte uma cópia dos registros ou importe um backup JSON neste aparelho.</p><div class="tools"><button class="secondary" id="exportBtn">Exportar backup</button><label class="secondary" style="display:grid;place-items:center;cursor:pointer">Importar backup<input class="hidden" id="importFile" type="file" accept="application/json"></label></div></div>
+    </section>
+  </main>
+</div>
+<nav><button class="active" data-view="dashboard"><span>⌂</span>Início</button><button data-view="add"><span>＋</span>Registrar</button><button data-view="history"><span>◷</span>Histórico</button></nav>
+<script>
+(() => {
+  const KEY='drs-market-tracker-v1';
+  let records=load(), imageData='';
+  const $=id=>document.getElementById(id);
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(records));return true}catch(e){alert('Armazenamento cheio. Remova algumas imagens ou exporte seus dados.');return false}}
+  const fmt=n=>Number(n).toLocaleString('pt-BR');
+  const date=d=>new Date(d).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+  function card(r){return `<article class="item"><div class="itemtop"><h4>${esc(r.name)}</h4><span class="date">${date(r.createdAt)}</span></div><div class="prices">${r.coins!==null?`<span class="price coin">◈ ${fmt(r.coins)} Coins</span>`:''}${r.dollars!==null?`<span class="price dollar">$ ${fmt(r.dollars)} Dollars</span>`:''}</div><div class="itemfoot"><span>${esc(r.category)}${r.notes?' · '+esc(r.notes):''}</span><span class="tag">${r.image?'COM CAPTURA':'REGISTRADO'}</span></div>${r.image?`<details style="margin-top:8px"><summary class="muted">Ver captura</summary><img class="preview" src="${r.image}" alt="Captura do mercado"></details>`:''}<div style="text-align:right;margin-top:8px"><button class="secondary danger" data-delete="${r.id}" style="min-height:34px;font-size:12px">Excluir registro</button></div></article>`}
+  function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function render(){
+    $('totalRecords').textContent=records.length;
+    $('totalItems').textContent=new Set(records.map(r=>r.name.toLowerCase())).size;
+    $('recentCount').textContent=records.length+' registros';
+    $('historyCount').textContent=records.length+' registros';
+    const coins=records.filter(r=>r.coins!==null), dollars=records.filter(r=>r.dollars!==null);
+    const minC=coins.length?coins.reduce((a,b)=>a.coins<=b.coins?a:b):null;
+    const minD=dollars.length?dollars.reduce((a,b)=>a.dollars<=b.dollars?a:b):null;
+    $('lowestPanel').innerHTML=(minC||minD)?`<div class="recordrow"><span>◈ Menor Coins<br><b>${minC?esc(minC.name):'—'}</b></span><strong class="price coin">${minC?fmt(minC.coins)+' Coins':'—'}</strong></div><div class="recordrow"><span>$ Menor Dollars<br><b>${minD?esc(minD.name):'—'}</b></span><strong class="price dollar">${minD?fmt(minD.dollars)+' Dollars':'—'}</strong></div>`:'<div class="empty">Adicione seu primeiro preço para começar.</div>';
+    const sorted=[...records].sort((a,b)=>b.createdAt-a.createdAt);
+    $('recentList').innerHTML=sorted.length?sorted.slice(0,3).map(card).join(''):'<div class="empty"><b>Nenhum registro ainda</b>Use Registrar para adicionar o primeiro preço.</div>';
+    renderHistory();
+  }
+  function renderHistory(){
+    const q=$('search').value.toLowerCase(), cur=$('filterCurrency').value, sort=$('sort').value;
+    let arr=records.filter(r=>r.name.toLowerCase().includes(q));
+    if(cur==='coins')arr=arr.filter(r=>r.coins!==null); if(cur==='dollars')arr=arr.filter(r=>r.dollars!==null);
+    arr.sort((a,b)=>sort==='old'?a.createdAt-b.createdAt:sort==='lowcoin'?(a.coins??Infinity)-(b.coins??Infinity):sort==='lowdollar'?(a.dollars??Infinity)-(b.dollars??Infinity):b.createdAt-a.createdAt);
+    $('historyList').innerHTML=arr.length?arr.map(card).join(''):'<div class="empty">Nenhum registro encontrado.</div>';
+  }
+  document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+    ['dashboard','add','history'].forEach(v=>$('view-'+v).classList.toggle('hidden',v!==b.dataset.view));
+    if(b.dataset.view==='history')renderHistory();
+  }));
+  $('screenshot').addEventListener('change',e=>{
+    const f=e.target.files[0]; if(!f)return;
+    if(f.size>2*1024*1024){alert('Escolha uma imagem de até 2 MB para não lotar o armazenamento.');e.target.value='';return}
+    const reader=new FileReader(); reader.onload=()=>{imageData=reader.result;$('preview').src=imageData;$('preview').classList.remove('hidden')};reader.readAsDataURL(f);
+  });
+  $('entryForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=$('itemName').value.trim(), c=$('coins').value, d=$('dollars').value;
+    if(!name||(!c&&!d)){alert('Informe o nome e pelo menos um preço.');return}
+    const r={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name,coins:c===''?null:Number(c),dollars:d===''?null:Number(d),category:$('category').value,notes:$('notes').value.trim(),image:imageData,createdAt:Date.now()};
+    records.unshift(r); if(!save()){records.shift();return}
+    e.target.reset();imageData='';$('preview').src='';$('preview').classList.add('hidden');render();
+    document.querySelector('[data-view="dashboard"]').click();
+  });
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-delete]');if(!b)return;
+    if(confirm('Excluir este registro?')){records=records.filter(r=>r.id!==b.dataset.delete);save();render()}
+  });
+  ['search','filterCurrency','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',renderHistory));
+  $('exportBtn').addEventListener('click',()=>{
+    const blob=new Blob([JSON.stringify({app:'DRS Market Tracker',version:1,records},null,2)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='drs-market-backup.json';a.click();URL.revokeObjectURL(a.href);
+  });
+  $('importFile').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{const data=JSON.parse(await f.text()), incoming=Array.isArray(data)?data:data.records;if(!Array.isArray(incoming))throw Error();
+      if(confirm(`Importar ${incoming.length} registros? Os atuais serão mantidos e os importados serão adicionados.`)){records=[...incoming,...records];save();render();alert('Backup importado.')}
+    }catch{alert('Arquivo de backup inválido.')}e.target.value='';
+  });
+  if('serviceWorker' in navigator && location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+  render();
+})();
+</script>
+</body>
+</html>
